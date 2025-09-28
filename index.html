@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Casos de Éxito en TICs</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+
+        @font-face {
+            font-family: 'Patria';
+            src: local('Georgia'), local('Times New Roman'), serif;
+            font-weight: 700;
+        }
+
+        :root {
+            --color-guinda: #9F2241;
+            --color-dorado: #BC955C;
+            --color-verde-oscuro: #235B4E;
+            --color-texto-principal: #333333;
+            --color-texto-secundario: #6c757d;
+            --color-fondo: #FFFFFF;
+            --color-fondo-suave: #F9F7F5;
+            --shadow-color: rgba(0, 0, 0, 0.07);
+            --color-antes: #f8f9fa;
+            --color-despues: #e6ffed;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background-color: var(--color-fondo-suave);
+            color: var(--color-texto-principal);
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Patria', 'Georgia', serif;
+            color: var(--color-guinda);
+            font-weight: 700;
+        }
+        
+        .academic-header {
+            background-color: var(--color-guinda);
+            color: var(--color-fondo);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .academic-header h1 {
+            font-size: 1.8rem;
+            margin: 0 0 20px 0;
+            color: var(--color-fondo);
+            border-bottom: 1px solid var(--color-dorado);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .academic-details p {
+            margin: 6px 0;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .academic-details p strong {
+            color: var(--color-dorado);
+            font-weight: normal;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin: 4rem 0 1rem 0;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+            color: var(--color-texto-secundario);
+        }
+
+        .content-block {
+            background-color: var(--color-fondo);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            margin-bottom: 50px;
+        }
+        .content-block p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* --- Tabla Comparativa --- */
+        .table-container { 
+            overflow-x: auto;
+            background-color: var(--color-fondo);
+            border-radius: 8px;
+            box-shadow: 0 5px 20px var(--shadow-color);
+        }
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .custom-table th, .custom-table td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: middle; 
+        }
+        .custom-table thead th {
+            background-color: var(--color-verde-oscuro);
+            color: var(--color-fondo);
+            font-size: 1.1rem;
+            font-family: 'Noto Sans', sans-serif;
+            font-weight: 700;
+        }
+        .custom-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .custom-table td.ambito-col {
+            width: 12%;
+            font-family: 'Patria', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-verde-oscuro);
+            text-align: center;
+            background-color: var(--color-fondo-suave);
+            border-right: 2px solid var(--color-dorado);
+        }
+        .custom-table td {
+            color: #555;
+        }
+        .company-logo {
+            max-width: 120px;
+            height: auto;
+            border-radius: 8px;
+            margin: 0 auto 10px auto;
+            display: block;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .custom-table td.empresa-col {
+            text-align: center;
+            width: 15%;
+            font-weight: 700;
+        }
+        .custom-table td.antes-col {
+            background-color: var(--color-antes);
+        }
+        .custom-table td.despues-col {
+            background-color: var(--color-despues);
+        }
+
+        /* --- Acordeón para el análisis --- */
+        .accordion {
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+            overflow: hidden;
+        }
+        .accordion-item {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .accordion-item:last-child { border-bottom: none; }
+        .accordion-header {
+            background-color: var(--color-fondo);
+            color: var(--color-verde-oscuro);
+            padding: 1.5rem;
+            cursor: pointer;
+            font-family: 'Patria', serif;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        .accordion-header:hover {
+            background-color: var(--color-fondo-suave);
+        }
+        .accordion-header::after {
+            content: '+';
+            font-size: 2rem;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+            color: var(--color-dorado);
+        }
+        .accordion-item.active .accordion-header::after {
+            transform: rotate(45deg);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+            background-color: var(--color-fondo);
+        }
+        .accordion-content p {
+            padding: 0 1.5rem 1.5rem;
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* --- Referencias --- */
+        .references-list {
+            list-style: none;
+            padding: 0;
+        }
+        .references-list li {
+            margin-bottom: 18px;
+            padding-left: 1.5em;
+            text-indent: -1.5em;
+        }
+        .references-list a {
+            color: var(--color-verde-oscuro);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .references-list a:hover {
+            text-decoration: underline;
+        }
+        .references-subtitle {
+            font-family: 'Patria', serif;
+            color: var(--color-verde-oscuro);
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--color-dorado);
+            padding-bottom: 5px;
+        }
+
+        footer {
+            background-color: var(--color-guinda);
+            color: var(--color-fondo);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        footer p { margin: 6px 0; }
+        footer .footer-title {
+            font-family: 'Patria', serif;
+            font-size: 1.5rem;
+            color: var(--color-dorado);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header class="academic-header">
+         <div class="academic-details">
+            <h1>Licenciatura en Tecnologías de la Información y la Comunicación</h1>
+            <p>Seminario de innovación tecnológica</p>
+            <p>Profesor: Raymundo Rodriguez Gonzalez</p>
+            <p>Alumno: Juan Guillermo Martínez Flores</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="content-block">
+            <h2 class="section-title" style="margin-top:0; font-size: 2.2rem;">Introducción</h2>
+            <p>La adopción de mejores prácticas ha dejado de ser un complemento de la estrategia empresarial para convertirse en el núcleo de la supervivencia en el mercado actual. En el Foro de Reforzamiento, el objetivo es analizar cómo la tecnología se convierte en el vehículo para escalar estas prácticas, transformando la industria y generando una ventaja competitiva sostenible. Para comprender esta dinámica, hemos realizado una investigación que abarca distintos ámbitos geográficos, desde la optimización del servicio local hasta el liderazgo tecnológico internacional, tomando como referencia los casos de Oxxo, Mastercard y Shein, y centrándonos en el líder del sector financiero para responder a los planteamientos centrales de esta discusión.</p>
+        </section>
+
+        <h2 class="section-title">Investigación: Casos de Éxito</h2>
+        <p class="section-subtitle">La comparación entre empresas de éxito en diferentes esferas nos permite dimensionar cómo las mejores prácticas tecnológicas impactan en la eficiencia, la seguridad y la respuesta al cliente.</p>
+        
+        <div class="table-container">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Ámbito</th>
+                        <th>Empresa</th>
+                        <th>Mejor Práctica Tecnológica</th>
+                        <th>El Modelo Tradicional (¿Cómo se hacía antes?)</th>
+                        <th>El Nuevo Paradigma (Impacto)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ambito-col"><strong>Local</strong></td>
+                        <td class="empresa-col">
+                            <img src="https://thefoodtech.com/wp-content/uploads/2023/06/Oxxo-cadena-minorista.jpg" alt="" class="company-logo">
+                            Oxxo (México)
+                        </td>
+                        <td><strong>Digitalización del Ecosistema Financiero:</strong> Creación de su propia fintech (Spin by Oxxo) y uso de IA para personalizar la experiencia de compra.</td>
+                        <td class="antes-col">Para servicios financieros, se dependía de sucursales bancarias con horarios limitados, largas filas y poca accesibilidad en zonas rurales, dificultando depósitos, pagos y retiros.</td>
+                        <td class="despues-col">Resolvió el problema de la inclusión financiera para millones de personas no bancarizadas. Su red y su fintech establecieron un nuevo estándar de conveniencia 24/7.</td>
+                    </tr>
+                    <tr>
+                        <td class="ambito-col"><strong>Regional</strong></td>
+                        <td class="empresa-col">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1200px-Mastercard-logo.svg.png" alt="" class="company-logo">
+                            Mastercard
+                        </td>
+                        <td><strong>Liderazgo en Ciberseguridad y Pagos Digitales:</strong> Desarrollo de tokenización, uso de IA para prevención de fraudes y facilitación de pagos transfronterizos.</td>
+                        <td class="antes-col">La seguridad se basaba en el número de tarjeta físico (PAN), exponiéndolo en cada compra. La detección de fraude era reactiva, con sistemas que no podían prever ataques en tiempo real.</td>
+                        <td class="despues-col">Se posicionó como un pilar de confianza en el comercio digital. Su tecnología no solo asegura transacciones, sino que habilita la inclusión de PyMEs en la economía global.</td>
+                    </tr>
+                    <tr>
+                        <td class="ambito-col"><strong>Internacional</strong></td>
+                        <td class="empresa-col">
+                            <img src="https://marketing4ecommerce.mx/wp-content/uploads/2023/03/nueva-portada-enero-27.jpg" alt="" class="company-logo">
+                            Shein (Global)
+                        </td>
+                        <td><strong>Modelo de "Moda en Tiempo Real":</strong> Uso intensivo de análisis de datos e IA para identificar microtendencias y una cadena de suministro ágil.</td>
+                        <td class="antes-col">La industria operaba con colecciones de temporada diseñadas con meses de antelación, generando sobreproducción, altos costos de inventario y una lenta adaptación a las tendencias.</td>
+                        <td class="despues-col">Revolucionó la "moda rápida" a nivel mundial. Su modelo minimiza el riesgo de inventario y maximiza la velocidad de respuesta, redefiniendo el ciclo de la moda.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">Análisis a Profundidad: Mastercard</h2>
+        <p class="section-subtitle">Respuestas a los planteamientos centrales de la discusión, enfocadas en el líder del sector financiero.</p>
+
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header">¿Describe una empresa que ha logrado éxito?</div>
+                <div class="accordion-content">
+                    <p>El caso de Mastercard es un ejemplo claro de éxito que trasciende lo regional para sentar las bases de la operación financiera internacional. El logro de la compañía no es simplemente ser un intermediario en las transacciones, sino evolucionar proactivamente hacia una empresa de tecnología y confianza en la esfera del comercio digital. Esta visión la ha llevado a ser el principal referente que dicta las mejores prácticas en ciberseguridad, experiencia de usuario y eficiencia en los pagos a nivel global, actuando como el principal motor de cambio en el sector de servicios financieros. El valor fundamental de Mastercard reside en su capacidad para asegurar que cada pago digital se procese con una seguridad inquebrantable, independientemente de la divisa o la plataforma.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">¿Cómo realizó su mejora con la tecnología?</div>
+                <div class="accordion-content">
+                    <p>Mastercard cimentó su mejora principal a través de dos prácticas tecnológicas interconectadas: la <strong>tokenización de pagos</strong> y la aplicación avanzada de la <strong>Inteligencia Artificial (IA)</strong>. La tokenización no es una simple mejora, sino un nuevo protocolo de seguridad donde el número de tarjeta (el dato sensible) se sustituye por un código digital único conocido como token. Esta implementación se llevó a cabo en colaboración con toda su red de socios, creando un estándar que se ha integrado de manera silenciosa y efectiva en las carteras digitales y las compras en línea. Además, la empresa invierte continuamente en la IA para analizar miles de millones de transacciones por segundo. Esta capacidad predictiva permite identificar patrones de fraude en tiempo real, antes de que se complete la transacción. La implementación de esta práctica se extiende a cada institución que utiliza su red, elevando así el nivel de seguridad de todo el ecosistema y estableciendo un estándar externo que sus competidores deben alcanzar.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">¿Consideras que ha sido la metodología adecuada?</div>
+                <div class="accordion-content">
+                    <p>Considero que la metodología de Mastercard ha sido la más adecuada y un modelo a seguir, principalmente porque su estrategia se enfocó en la <strong>prevención proactiva del riesgo</strong> más que en la reacción. La compañía realizó una evaluación comparativa funcional donde detectó que el mayor peligro para el sector no era un competidor directo, sino la pérdida de confianza del consumidor debido al fraude tecnológico. Al tomar la decisión de invertir agresivamente en tokenización y ciberseguridad basada en IA, cambiaron fundamentalmente su propuesta de valor. Ya no son solo una red de pago, sino un líder global en tecnología de confianza. Esta metodología, centrada en anticipar y neutralizar el riesgo tecnológico, les ha permitido no solo mitigar amenazas, sino también acelerar la adopción de nuevas formas de pago digital, consolidando su posición y asegurando que su modelo de negocio siga siendo el estándar de excelencia para el resto de la industria.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="content-block">
+            <h2 class="section-title" style="margin-top:0; font-size: 2.2rem;">Conclusión</h2>
+            <p>El análisis de Oxxo, Mastercard y Shein revela una verdad fundamental de la economía moderna: la innovación tecnológica ya no es un complemento, sino el eje central sobre el que se construye la ventaja competitiva. Estos casos demuestran cómo el uso estratégico de la inteligencia artificial, el análisis de datos y los ecosistemas digitales permite a las empresas pasar de modelos tradicionales y reactivos a paradigmas proactivos, eficientes y centrados en el cliente. La lección principal es que la implementación exitosa de la tecnología va más allá de la simple optimización; redefine modelos de negocio y establece nuevos estándares de conveniencia, seguridad y agilidad que marcan la pauta para toda la industria.</p>
+        </section>
+
+        <section class="content-block">
+            <h2 class="section-title" style="margin-top:0; font-size: 2.2rem;">Fuentes de Consulta</h2>
+            
+            <h3 class="references-subtitle">OXXO</h3>
+            <ul class="references-list">
+                <li>America Retail. (s.f.). <em>Inteligencia Artificial en OXXO: transformando la experiencia de compra personalizada</em>. Recuperado el 28 de septiembre de 2025, de <a href="https://america-retail.com/secciones/innovacion/inteligencia-artificial-en-oxxo-transformando-la-experiencia-de-compra-personalizada/" target="_blank">https://america-retail.com/.../</a></li>
+                <li>Marketing4ecommerce. (s.f.). <em>Top: las principales fintech activas en México 2025</em>. Marketing4ecommerce MX. Recuperado el 28 de septiembre de 2025, de <a href="https://marketing4ecommerce.mx/top-las-principales-fintech-activas-en-mexico/" target="_blank">https://marketing4ecommerce.mx/.../</a></li>
+                <li>Ruiz, J. (2024, 5 de diciembre). <em>Secretos del Oxxo (y de Miniso)</em>. El Financiero. <a href="https://www.elfinanciero.com.mx/opinion/jonathan-ruiz/2024/12/05/secretos-del-oxxo-y-de-miniso/" target="_blank">https://www.elfinanciero.com.mx/.../</a></li>
+                <li>The Food Tech. (s.f.). <em>Cómo OXXO se mantiene a la vanguardia en tendencias de consumo</em>. Recuperado el 28 de septiembre de 2025, de <a href="https://thefoodtech.com/archivo/como-oxxo-se-mantiene-a-la-vanguardia-en-tendencias-de-consumo/" target="_blank">https://thefoodtech.com/.../</a></li>
+            </ul>
+
+            <h3 class="references-subtitle">Mastercard</h3>
+            <ul class="references-list">
+                <li>El CEO. (2025). <em>Mastercard: tres claves para el futuro de los pagos: inclusión, innovación y confianza</em>. El CEO. <a href="https://elceo.com/negocios/mastercard-tres-claves-para-el-futuro-de-los-pagos-inclusion-innovacion-y-confianza/" target="_blank">https://elceo.com/.../</a></li>
+                <li>Infobae. (2025, 23 de julio). <em>Pagos transfronterizos en transformación: cómo la tecnología abre oportunidades a pequeñas empresas de América Latina</em>. Infobae. <a href="https://www.infobae.com/tecno/2025/07/23/pagos-transfronterizos-en-transformacion-como-la-tecnologia-abre-oportunidades-a-pequenas-empresas-de-america-latina/" target="_blank">https://www.infobae.com/.../</a></li>
+            </ul>
+
+            <h3 class="references-subtitle">SHEIN</h3>
+            <ul class="references-list">
+                <li>Marketing4ecommerce. (s.f.). <em>Así es Shein, el eCommerce asiático que quiere conquistar la moda online</em>. Marketing4ecommerce.net. Recuperado el 28 de septiembre de 2025, de <a href="https://marketing4ecommerce.net/asi-es-shein-el-ecommerce-asiatico-que-quiere-conquistar-la-moda-online/" target="_blank">https://marketing4ecommerce.net/.../</a></li>
+                <li>Marketing Insider Review. (s.f.). <em>La estrategia de marketing de Shein: claves de su éxito</em>. Recuperado el 28 de septiembre de 2025, de <a href="https://marketinginsiderreview.com/estrategia-marketing-shein/" target="_blank">https://marketinginsiderreview.com/.../</a></li>
+                <li>MSN. (s.f.). <em>Los diez unicornios con mayor valor de mercado a nivel internacional</em>. MSN. Recuperado el 28 de septiembre de 2025, de <a href="https://www.msn.com/es-co/noticias/other/los-diez-unicornios-con-mayor-valor-de-mercado-a-nivel-internacional/ar-AA1sbNNH" target="_blank">https://www.msn.com/.../</a></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="footer-title">Seminario de innovación tecnológica</p>
+        <p>&copy; 2025 | Juan Guillermo Martínez Flores</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const content = header.nextElementSibling;
+                const wasActive = item.classList.contains('active');
+
+                // Cerrar todos los items
+                document.querySelectorAll('.accordion-item').forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.accordion-content').style.maxHeight = 0;
+                });
+
+                // Si no estaba activo, abrir el actual
+                if (!wasActive) {
+                    item.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
+
